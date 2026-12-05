@@ -164,7 +164,7 @@ LarkfieldSyslog_CL
 
 #### S2-Q2: Account takeover CVE
 **Question:** Which CVE covers the forgot-password → reset-password → login sequence that happens within one second?
-**Method:** Matched the behaviour to the public Flowise advisories: forgot-password returns the reset token directly in the response.
+**Method:** Matched the behavior to the public Flowise advisories: forgot-password returns the reset token directly in the response.
 **Answer:** `________`
 
 #### S2-Q3: Exploit response code
