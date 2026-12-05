@@ -1,9 +1,11 @@
 # Threat Hunt Report: Operation SILKLOOM
 
-**Analyst:** Darius Fields
-**Platform:** Microsoft Sentinel / Log Analytics (KQL)
-**Workspace:** `LAW-HuntPractice`
-**Hunt window:** 22 Oct 2026 21:00 UTC → 23 Oct 2026 04:00 UTC (baseline telemetry 18–25 Oct)
+| | |
+|---|---|
+| **Analyst** | Darius Fields |
+| **Platform** | Microsoft Sentinel / Log Analytics (KQL) |
+| **Workspace** | `LAW-HuntPractice` |
+| **Hunt window** | 22 Oct 2026 21:00 UTC → 23 Oct 2026 04:00 UTC (baseline telemetry 18–25 Oct) |
 
 > **Note:** Flag answers are withheld (`________`) while the hunt is live. The methodology and queries show how each answer was reached.
 
@@ -73,21 +75,21 @@ All times are UTC. Fill in the blanks once answers can be published.
 |---|---|---|
 | 22 Oct 21:17 | both | Administrative sessions via Azure tooling by `________` (benign) |
 | 22 Oct 22:00 | lk-flow01 | Recon: `GET /` from the attacker IP (curl) |
-| 22 Oct __:__:__ | lk-flow01 | Password reset → account takeover (`________`) |
+| 22 Oct `TBD` | lk-flow01 | Password reset → account takeover (`________`) |
 | 22 Oct 22:50 | lk-flow01 | Chatflow definitions downloaded (`GET /api/v1/chatflows`) |
 | 22 Oct 22:52:39 | lk-flow01 | CustomMCP exploit → reverse shell to C2 |
 | 22 Oct 22:52:44 | lk-flow01 | Shell upgraded to a PTY via a Python one-liner |
 | 22 Oct 22:58 | lk-flow01 | Flowise process environment dumped |
-| 22 Oct __:__:__ | lk-flow01 | Privilege escalation to root |
+| 22 Oct `TBD` | lk-flow01 | Privilege escalation to root |
 | 22 Oct 23:09 | lk-flow01 → lk-pg01 | Flowise credential store read from the database |
-| 23 Oct __:__:__ | lk-flow01 | Second reverse shell |
+| 23 Oct `TBD` | lk-flow01 | Second reverse shell |
 | 23 Oct 01:23 | lk-flow01 | Attacker SSH logins with a planted key |
 | 23 Oct 01:24 | lk-flow01 → lk-pg01 | Reporting role authenticates for the first time |
 | 23 Oct 01:26 | lk-flow01 | Implant uploaded over SSH |
 | 23 Oct 01:28 | lk-flow01 | Implant starts beaconing to C2 |
 | 23 Oct 01:33 | lk-flow01 | `client_projects` table dumped to disk |
 | 23 Oct 01:35 | lk-flow01 → lk-pg01 | Lateral movement over SSH |
-| 23 Oct __:__:__ | lk-pg01 | First implant launched on the database host |
+| 23 Oct `TBD` | lk-pg01 | First implant launched on the database host |
 | 23 Oct 01:56 | lk-flow01 | Storage credential file read as root |
 | 23 Oct 01:57–01:58 | Azure | Client documents downloaded directly with the storage account key |
 | 23 Oct 02:12 | lk-flow01 | Long-running implant instance started |
@@ -100,7 +102,7 @@ All times are UTC. Fill in the blanks once answers can be published.
 
 ## 5. Findings by Section
 
-Each finding lists the question, the method, the KQL used and the answer. Add a screenshot of the key result for each one in `images/`.
+Each finding lists the question, the method, the KQL used and the answer. Screenshots will be added under `images/` (placeholders are commented out in the source).
 
 ### Section 1: Triage
 
@@ -114,7 +116,7 @@ LarkfieldAzureActivity_CL
 | order by OriginalTime asc
 ```
 **Answer:** `________`
-![S1-Q1](images/s1-q1.png)
+<!-- ![S1-Q1](images/s1-q1.png) -->
 
 #### S1-Q2: Log deletion verdict
 **Question:** PW-LARK-0009 fired at 00:24 on lk-pg01. Verdict, and which script deleted the file?
