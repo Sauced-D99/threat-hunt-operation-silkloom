@@ -1,6 +1,6 @@
 # Threat Hunt Report: Operation SILKLOOM
 
-| | |
+| Field | Detail |
 |---|---|
 | **Analyst** | Darius Fields |
 | **Platform** | Microsoft Sentinel / Log Analytics (KQL) |
